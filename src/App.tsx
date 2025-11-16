@@ -3,46 +3,13 @@ import SearchPage from './Components/SearchPage';
 import Hero from './Components/Hero';
 import logo from './logo.svg';
 import coveologo from './coveologo.svg';
-import {
-  BrowserRouter as Router,
-  Routes,
-  Route,
-  Navigate,
-} from 'react-router-dom';
+import { createBrowserRouter,RouterProvider } from 'react-router-dom';
 import {Grid, Typography, Box} from '@mui/material';
 import {initializeHeadlessEngine} from './common/Engine';
 import {SearchEngine} from '@coveo/headless';
+import Products from './Commerce-components/Products';
 
-export default function App() {
-  return (
-    <Router>
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <Navigate to={isEnvValid() === true ? '/home' : '/error'} replace />
-          }
-        />
-        <Route path="/home" element={<Home />} />
-        <Route path="/error" element={<Error />} />
-      </Routes>
-    </Router>
-  );
-}
 
-const isEnvValid = () => {
-  const variables = [
-    'REACT_APP_PLATFORM_URL',
-    'REACT_APP_ORGANIZATION_ID',
-    'REACT_APP_API_KEY',
-    'REACT_APP_USER_EMAIL',
-    'REACT_APP_SERVER_PORT',
-    'REACT_APP_PLATFORM_ENVIRONMENT',
-  ];
-  const reducer = (previousValue: boolean, currentValue: string) =>
-    previousValue && Boolean(process.env[currentValue]);
-  return variables.reduce(reducer, true);
-};
 
 const Home = () => {
   const [engine, setEngine] = React.useState<SearchEngine | null>(null);
@@ -98,3 +65,30 @@ const Error = () => {
     </Box>
   );
 };
+
+
+export default function App() {
+
+  const router=createBrowserRouter([
+    {path:"/",element:<Home />,errorElement:<Error/>},
+    {path:"/products",element:<Products />,errorElement:<Error/>},
+  ]);
+  return (
+    <RouterProvider router={router}/>
+  );
+}
+
+const isEnvValid = () => {
+  const variables = [
+    'REACT_APP_PLATFORM_URL',
+    'REACT_APP_ORGANIZATION_ID',
+    'REACT_APP_API_KEY',
+    'REACT_APP_USER_EMAIL',
+    'REACT_APP_SERVER_PORT',
+    'REACT_APP_PLATFORM_ENVIRONMENT',
+  ];
+  const reducer = (previousValue: boolean, currentValue: string) =>
+    previousValue && Boolean(process.env[currentValue]);
+  return variables.reduce(reducer, true);
+};
+
