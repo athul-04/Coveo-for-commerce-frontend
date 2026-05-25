@@ -1,0 +1,61 @@
+import {buildSearchEngine} from '@coveo/headless';
+
+import { bindCustomContext } from '../utils/customContext';
+export async function initializeHeadlessEngine() {
+  const engine= buildSearchEngine({
+    configuration: {
+      organizationId: process.env.REACT_APP_ORGANIZATION_ID!,
+      accessToken: process.env.REACT_APP_API_KEY as string,
+
+      search: {
+        searchHub: "agilent_search",
+      },
+
+      analytics: {
+        enabled: true,
+      },
+
+      // preprocessRequest: (request, clientOrigin) => {
+
+      //     if (typeof request.body !== 'string') {
+      //       return request;
+      //     }
+
+      //     const body = JSON.parse(request.body);
+
+      //     // Search & QuerySuggest requests
+      //     if (clientOrigin === 'searchApiFetch') {
+
+      //       if (!body.mlParameters) {
+      //         body.mlParameters = {};
+      //       }
+
+      //       if (!body.mlParameters.filters) {
+      //         body.mlParameters.filters = {};
+      //       }
+
+      //       body.mlParameters.filters.c_context_objecttype1 = "context_2";
+      //     }
+
+      //     // Analytics events (CRITICAL)
+      //     if (clientOrigin === 'analyticsFetch') {
+
+      //       if (!body.customData) {
+      //         body.customData = {};
+      //       }
+
+      //       body.customData.c_context_objecttype1 = "context_2";
+      //     }
+
+      //     request.body = JSON.stringify(body);
+
+      //     return request;
+      //   },
+
+    },
+  });
+
+  bindCustomContext(engine);
+
+  return engine;
+}

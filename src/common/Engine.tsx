@@ -1,30 +1,23 @@
-import {buildSearchEngine, getOrganizationEndpoint} from '@coveo/headless';
+import {buildSearchEngine} from '@coveo/headless';
 
-const getEndpointToLocalServer = () => {
-  if (!process.env.REACT_APP_SERVER_PORT) {
-    throw new Error('Undefined "REACT_APP_SERVER_PORT" environment variable');
-  }
-  const port = process.env.REACT_APP_SERVER_PORT;
-  const pathname = '/token';
-  return `http://localhost:3001${pathname}`;
-};
-
-const getTokenEndpoint = () => {
-  return process.env.REACT_APP_TOKEN_ENDPOINT || getEndpointToLocalServer();
-};
-
-export async function getSearchToken() {
-  const res = await fetch(getTokenEndpoint());
-  const {token} = await res.json();
-  return token;
-}
-
+import { bindCustomContext } from '../utils/customContext';
 export async function initializeHeadlessEngine() {
-  return buildSearchEngine({
+  const engine= buildSearchEngine({
     configuration: {
       organizationId: process.env.REACT_APP_ORGANIZATION_ID!,
-      accessToken: await getSearchToken(),
-      renewAccessToken: getSearchToken,
+      accessToken: process.env.REACT_APP_API_KEY as string,
+
+      search: {
+        searchHub: "agilent_search",
+      },
+
+      analytics: {
+        enabled: true,
+      }
     },
   });
+
+  bindCustomContext(engine);
+
+  return engine;
 }

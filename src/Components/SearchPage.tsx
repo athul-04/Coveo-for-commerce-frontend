@@ -11,7 +11,8 @@ import FacetList from './FacetList';
 import ResultsPerPage from './ResultsPerPage';
 import {SearchEngine} from '@coveo/headless';
 import {EngineProvider} from '../common/engineContext';
-
+import GeneratedAnswer from './GeneratedAnswer';
+import { buildTab } from '@coveo/headless';
 interface ISearchPageProps {
   engine: SearchEngine;
 }
@@ -19,7 +20,15 @@ interface ISearchPageProps {
 const SearchPage: React.FunctionComponent<ISearchPageProps> = (props) => {
   const {engine} = props;
   useEffect(() => {
-    engine.executeFirstSearch();
+    const documentsTab = buildTab(engine, {
+    options: {
+      id: 'Documents & Support',
+      expression: ''
+    }
+  });
+
+  documentsTab.select();
+  engine.executeFirstSearch();
   }, [engine]);
 
   return (
@@ -38,6 +47,7 @@ const SearchPage: React.FunctionComponent<ISearchPageProps> = (props) => {
             </Grid>
             <Grid item md={9} sm={12}>
               <Box pl={3}>
+                <GeneratedAnswer />
                 <Grid container alignItems="flex-end">
                   <Grid item md={10}>
                     <QuerySummary />

@@ -25,8 +25,8 @@ export async function initializeCommerceEngine() {
                 enabled: true,
                 trackingId: "global"
             },
-            accessToken: await getSearchToken(),
-            renewAccessToken: getSearchToken,
+            
+            accessToken: (process.env.REACT_APP_API_KEY as string),
             organizationId: process.env.REACT_APP_ORGANIZATION_ID!,
             context: {
                 language: "en",

@@ -18,8 +18,7 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
-
-    // Avoid CRA warnings
+    
     "ignoreDeprecations": "6.0"
   },
   "include": ["src"]
